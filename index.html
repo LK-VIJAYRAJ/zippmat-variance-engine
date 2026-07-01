@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZippMat — Material Data Flow Architecture</title>
+    <meta name="description" content="Interactive wireframe for ZippMat B2B Construction SaaS data flow architecture">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Mesh Background -->
+    <div class="mesh-bg">
+        <div class="mesh-gradient"></div>
+        <div class="grid-overlay"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-inner">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-mark">
+                        <span class="material-symbols-rounded logo-icon">construction</span>
+                    </div>
+                    <div class="logo-text-wrap">
+                        <span class="logo-text">ZippMat</span>
+                        <span class="logo-sub">Data Flow v1.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Pipeline</span>
+                <button class="nav-item active" data-screen="pipeline" id="nav-pipeline">
+                    <span class="material-symbols-rounded">account_tree</span>
+                    <span class="nav-text">Overview</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" data-screen="gate" id="nav-gate">
+                    <span class="material-symbols-rounded">door_front</span>
+                    <span class="nav-text">Gate Entry</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" data-screen="store" id="nav-store">
+                    <span class="material-symbols-rounded">inventory_2</span>
+                    <span class="nav-text">Store Verify</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" data-screen="variance" id="nav-variance">
+                    <span class="material-symbols-rounded">balance</span>
+                    <span class="nav-text">Variance Engine</span>
+                    <span class="nav-indicator"></span>
+                </button>
+                <button class="nav-item" data-screen="dashboard" id="nav-dashboard">
+                    <span class="material-symbols-rounded">dashboard</span>
+                    <span class="nav-text">PM Dashboard</span>
+                    <span class="nav-indicator"></span>
+                </button>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Demo</span>
+                <button class="nav-item" data-screen="simulate" id="nav-simulate">
+                    <span class="material-symbols-rounded">play_circle</span>
+                    <span class="nav-text">Simulation</span>
+                    <span class="nav-indicator"></span>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="quote-card">
+                    <span class="material-symbols-rounded quote-icon">lightbulb</span>
+                    <p>"Build for Rajesh, not for tech reviewers."</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+        <!-- ===================== PIPELINE OVERVIEW ===================== -->
+        <section class="screen active" id="screen-pipeline">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Pipeline</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>Overview</span>
+                    </div>
+                    <h1 class="page-title">Data Flow Pipeline</h1>
+                    <p class="page-desc">Multi-stakeholder material tracking with non-stalling architecture</p>
+                </div>
+                <div class="header-right">
+                    <div class="status-chip live">
+                        <span class="status-dot"></span>
+                        System Active
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Flow Diagram -->
+            <div class="flow-canvas">
+                <div class="flow-card" id="flow-gate" data-target="gate">
+                    <div class="flow-card-glow"></div>
+                    <div class="flow-card-inner">
+                        <div class="flow-icon-wrap blue">
+                            <span class="material-symbols-rounded">door_front</span>
+                        </div>
+                        <h3>Gate Guard</h3>
+                        <p>Material Entry & Logging</p>
+                        <div class="flow-tag">Photo + Count + Challan</div>
+                    </div>
+                    <div class="flow-pulse"></div>
+                </div>
+
+                <div class="flow-connector-wrap">
+                    <svg class="flow-svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="connGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#818cf8"/>
+                                <stop offset="100%" stop-color="#a78bfa"/>
+                            </linearGradient>
+                        </defs>
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="url(#connGrad1)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                    </svg>
+                    <span class="conn-label">Entry Record</span>
+                </div>
+
+                <div class="flow-card" id="flow-store" data-target="store">
+                    <div class="flow-card-glow"></div>
+                    <div class="flow-card-inner">
+                        <div class="flow-icon-wrap purple">
+                            <span class="material-symbols-rounded">inventory_2</span>
+                        </div>
+                        <h3>Store Manager</h3>
+                        <p>Physical Verification</p>
+                        <div class="flow-tag">Recount + Quality Check</div>
+                    </div>
+                    <div class="flow-pulse"></div>
+                </div>
+
+                <div class="flow-connector-wrap">
+                    <svg class="flow-svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="url(#connGrad1)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                    </svg>
+                    <span class="conn-label">Verified Data</span>
+                </div>
+
+                <div class="flow-card" id="flow-variance" data-target="variance">
+                    <div class="flow-card-glow"></div>
+                    <div class="flow-card-inner">
+                        <div class="flow-icon-wrap amber">
+                            <span class="material-symbols-rounded">balance</span>
+                        </div>
+                        <h3>Variance Engine</h3>
+                        <p>3-Tier Auto Resolution</p>
+                        <div class="flow-tag">Green / Yellow / Red</div>
+                    </div>
+                    <div class="flow-pulse"></div>
+                </div>
+
+                <div class="flow-connector-wrap">
+                    <svg class="flow-svg" viewBox="0 0 100 40" preserveAspectRatio="none">
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="url(#connGrad1)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                    </svg>
+                    <span class="conn-label">Resolved</span>
+                </div>
+
+                <div class="flow-card" id="flow-pm" data-target="dashboard">
+                    <div class="flow-card-glow"></div>
+                    <div class="flow-card-inner">
+                        <div class="flow-icon-wrap green">
+                            <span class="material-symbols-rounded">dashboard</span>
+                        </div>
+                        <h3>Project Manager</h3>
+                        <p>Dashboard & Approvals</p>
+                        <div class="flow-tag">Reports + Alerts</div>
+                    </div>
+                    <div class="flow-pulse"></div>
+                </div>
+            </div>
+
+            <!-- Principles Bento Grid -->
+            <div class="bento-grid">
+                <div class="bento-card bento-wide">
+                    <div class="bento-icon-wrap coral">
+                        <span class="material-symbols-rounded">block</span>
+                    </div>
+                    <div class="bento-body">
+                        <h3>Non-Stalling Architecture</h3>
+                        <p>Discrepancies never halt construction. Workers continue while paperwork resolves asynchronously in the background. The site never sleeps.</p>
+                    </div>
+                    <div class="bento-decoration">
+                        <svg viewBox="0 0 200 60" fill="none"><path d="M0 30 Q50 0 100 30 Q150 60 200 30" stroke="rgba(251,113,133,0.2)" stroke-width="2" fill="none"/></svg>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon-wrap teal">
+                        <span class="material-symbols-rounded">trending_up</span>
+                    </div>
+                    <div class="bento-body">
+                        <h3>3-Tier Variance</h3>
+                        <p>Green (0-2%) auto-approve. Yellow (2-5%) review. Red (&gt;5%) escalate.</p>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon-wrap sky">
+                        <span class="material-symbols-rounded">photo_camera</span>
+                    </div>
+                    <div class="bento-body">
+                        <h3>Photo Evidence</h3>
+                        <p>Timestamped photos at every entry create an immutable visual audit trail.</p>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon-wrap violet">
+                        <span class="material-symbols-rounded">sync</span>
+                    </div>
+                    <div class="bento-body">
+                        <h3>Async Resolution</h3>
+                        <p>Mismatches queued and resolved without blocking the pipeline.</p>
+                    </div>
+                </div>
+                <div class="bento-card">
+                    <div class="bento-icon-wrap gold">
+                        <span class="material-symbols-rounded">wifi_off</span>
+                    </div>
+                    <div class="bento-body">
+                        <h3>Offline-First</h3>
+                        <p>All entries cached locally. Syncs when connectivity returns.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== GATE ENTRY ===================== -->
+        <section class="screen" id="screen-gate">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Pipeline</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>Gate Entry</span>
+                    </div>
+                    <h1 class="page-title">Gate Entry Interface</h1>
+                    <p class="page-desc">Rajesh logs incoming materials at the construction site gate</p>
+                </div>
+                <div class="header-right">
+                    <div class="persona-chip">
+                        <span class="material-symbols-rounded">hard_hat</span>
+                        Gate Guard · Rajesh
+                    </div>
+                </div>
+            </div>
+
+            <div class="gate-layout">
+                <div class="phone-frame">
+                    <div class="phone-bezel">
+                        <div class="phone-notch">
+                            <div class="notch-cam"></div>
+                        </div>
+                        <div class="phone-status-bar">
+                            <span class="psb-time" id="gate-time">14:32</span>
+                            <div class="psb-icons">
+                                <span class="material-symbols-rounded psb-icon">signal_cellular_alt</span>
+                                <span class="material-symbols-rounded psb-icon">wifi</span>
+                                <span class="material-symbols-rounded psb-icon">battery_5_bar</span>
+                            </div>
+                        </div>
+
+                        <div class="phone-app">
+                            <!-- App Bar -->
+                            <div class="app-bar">
+                                <span class="material-symbols-rounded app-bar-icon">construction</span>
+                                <span class="app-bar-title">ZippMat Gate</span>
+                                <span class="material-symbols-rounded app-bar-menu">more_vert</span>
+                            </div>
+
+                            <!-- Step Progress -->
+                            <div class="step-progress">
+                                <div class="sp-track">
+                                    <div class="sp-fill" id="sp-fill" style="width: 16.66%"></div>
+                                </div>
+                                <div class="sp-dots">
+                                    <div class="sp-dot active" data-step="1"><span>1</span><small>Vehicle</small></div>
+                                    <div class="sp-dot" data-step="2"><span>2</span><small>Material</small></div>
+                                    <div class="sp-dot" data-step="3"><span>3</span><small>Confirm</small></div>
+                                </div>
+                            </div>
+
+                            <!-- Step 1 -->
+                            <div class="wizard-step active" id="gate-step-1">
+                                <div class="ws-header">
+                                    <span class="material-symbols-rounded ws-icon">local_shipping</span>
+                                    <h3>Vehicle & Challan</h3>
+                                </div>
+                                <div class="field">
+                                    <label>Vehicle Number</label>
+                                    <div class="input-wrap">
+                                        <span class="material-symbols-rounded input-icon">directions_car</span>
+                                        <input type="text" value="KA-01-AB-1234" readonly>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label>Scan Challan / Invoice</label>
+                                    <div class="capture-box" id="challan-capture">
+                                        <div class="capture-idle">
+                                            <span class="material-symbols-rounded capture-main-icon">document_scanner</span>
+                                            <span>Tap to scan challan</span>
+                                        </div>
+                                        <div class="capture-success" style="display:none;">
+                                            <span class="material-symbols-rounded capture-check">check_circle</span>
+                                            <span>Challan #INV-20260701</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label>Supplier</label>
+                                    <div class="supplier-pill">
+                                        <span class="material-symbols-rounded">business</span>
+                                        Tata Steel Ltd.
+                                    </div>
+                                </div>
+                                <button class="btn-main btn-next" data-next="2">
+                                    Material Details
+                                    <span class="material-symbols-rounded">arrow_forward</span>
+                                </button>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="wizard-step" id="gate-step-2">
+                                <div class="ws-header">
+                                    <span class="material-symbols-rounded ws-icon">category</span>
+                                    <h3>Material Details</h3>
+                                </div>
+                                <div class="field">
+                                    <label>Material Type</label>
+                                    <div class="mat-grid">
+                                        <div class="mat-chip selected" data-material="steel">
+                                            <span class="material-symbols-rounded">hardware</span>
+                                            Steel Rebar
+                                        </div>
+                                        <div class="mat-chip" data-material="cement">
+                                            <span class="material-symbols-rounded">package_2</span>
+                                            Cement
+                                        </div>
+                                        <div class="mat-chip" data-material="sand">
+                                            <span class="material-symbols-rounded">landscape</span>
+                                            Sand
+                                        </div>
+                                        <div class="mat-chip" data-material="bricks">
+                                            <span class="material-symbols-rounded">view_module</span>
+                                            Bricks
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label>Quantity (Challan)</label>
+                                    <div class="qty-control">
+                                        <button class="qty-btn" id="qty-minus">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </button>
+                                        <div class="qty-display">
+                                            <input type="number" id="gate-qty" value="500">
+                                            <span class="qty-unit">pcs</span>
+                                        </div>
+                                        <button class="qty-btn" id="qty-plus">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label>Unloading Photo</label>
+                                    <div class="capture-box" id="material-capture">
+                                        <div class="capture-idle">
+                                            <span class="material-symbols-rounded capture-main-icon">photo_camera</span>
+                                            <span>Tap to capture photo</span>
+                                        </div>
+                                        <div class="capture-success" style="display:none;">
+                                            <span class="material-symbols-rounded capture-check">check_circle</span>
+                                            <span>Photo captured · 14:33</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="btn-pair">
+                                    <button class="btn-ghost btn-back" data-back="1">
+                                        <span class="material-symbols-rounded">arrow_back</span>
+                                        Back
+                                    </button>
+                                    <button class="btn-main btn-next" data-next="3">
+                                        Review
+                                        <span class="material-symbols-rounded">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="wizard-step" id="gate-step-3">
+                                <div class="ws-header">
+                                    <span class="material-symbols-rounded ws-icon">fact_check</span>
+                                    <h3>Confirm Entry</h3>
+                                </div>
+                                <div class="review-card">
+                                    <div class="review-row"><span>Vehicle</span><strong>KA-01-AB-1234</strong></div>
+                                    <div class="review-row"><span>Supplier</span><strong>Tata Steel Ltd.</strong></div>
+                                    <div class="review-row"><span>Material</span><strong>Steel Rebar</strong></div>
+                                    <div class="review-row highlight"><span>Quantity</span><strong>500 pcs</strong></div>
+                                    <div class="review-row"><span>Challan</span><strong>INV-20260701</strong></div>
+                                    <div class="review-row"><span>Photos</span><strong>2 attached ✓</strong></div>
+                                </div>
+                                <div class="btn-pair">
+                                    <button class="btn-ghost btn-back" data-back="2">
+                                        <span class="material-symbols-rounded">arrow_back</span>
+                                        Back
+                                    </button>
+                                    <button class="btn-success" id="gate-submit">
+                                        <span class="material-symbols-rounded">check</span>
+                                        Submit Entry
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Success -->
+                            <div class="wizard-step" id="gate-step-success" style="display:none;">
+                                <div class="success-view">
+                                    <div class="success-ring">
+                                        <span class="material-symbols-rounded success-check">check_circle</span>
+                                    </div>
+                                    <h3>Entry Logged!</h3>
+                                    <p>Sent to Store Manager for verification</p>
+                                    <div class="success-ref">GE-20260701-042</div>
+                                    <button class="btn-main" id="gate-reset">
+                                        <span class="material-symbols-rounded">add_circle</span>
+                                        Log Next Entry
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="phone-home-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Rationale Panel -->
+                <div class="rationale-panel">
+                    <h3>
+                        <span class="material-symbols-rounded">design_services</span>
+                        Design Rationale
+                    </h3>
+                    <div class="rationale-cards">
+                        <div class="rat-card">
+                            <div class="rat-tag danger">Constraint</div>
+                            <h4>3-Tap Rule</h4>
+                            <p>Every action completes in ≤ 3 taps. Rajesh works under blazing sun, dust storms, and deafening noise.</p>
+                        </div>
+                        <div class="rat-card">
+                            <div class="rat-tag info">Design</div>
+                            <h4>Dark Mode Default</h4>
+                            <p>High contrast for sunlight readability on scratched, dusty screens with glare.</p>
+                        </div>
+                        <div class="rat-card">
+                            <div class="rat-tag success">Tech</div>
+                            <h4>Offline-First</h4>
+                            <p>All entries cached locally via Service Worker. Syncs when 2G/3G connectivity returns.</p>
+                        </div>
+                        <div class="rat-card">
+                            <div class="rat-tag warning">UX</div>
+                            <h4>Step Wizard</h4>
+                            <p>Breaks complex forms into digestible chunks. Reduces cognitive load for first-time smartphone users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== STORE VERIFICATION ===================== -->
+        <section class="screen" id="screen-store">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Pipeline</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>Store Verification</span>
+                    </div>
+                    <h1 class="page-title">Store Verification</h1>
+                    <p class="page-desc">Physical quantity verification against gate entry records</p>
+                </div>
+                <div class="header-right">
+                    <div class="persona-chip">
+                        <span class="material-symbols-rounded">store</span>
+                        Store Manager · Anand
+                    </div>
+                </div>
+            </div>
+
+            <div class="store-grid">
+                <!-- Queue -->
+                <div class="glass-panel queue-panel">
+                    <div class="panel-header">
+                        <h3><span class="material-symbols-rounded">inbox</span> Pending</h3>
+                        <span class="count-badge">3</span>
+                    </div>
+                    <div class="queue-items">
+                        <div class="q-item active-q" id="queue-1" data-challan="500" data-material="Steel Rebar" data-supplier="Tata Steel" data-unit="pcs">
+                            <div class="q-left">
+                                <div class="q-icon blue"><span class="material-symbols-rounded">hardware</span></div>
+                                <div class="q-info">
+                                    <strong>Steel Rebar</strong>
+                                    <span>Tata Steel · 500 pcs</span>
+                                </div>
+                            </div>
+                            <div class="q-right">
+                                <span class="q-time">14:33</span>
+                                <span class="q-status pending">Pending</span>
+                            </div>
+                        </div>
+                        <div class="q-item" id="queue-2" data-challan="200" data-material="Cement Bags" data-supplier="UltraTech" data-unit="bags">
+                            <div class="q-left">
+                                <div class="q-icon purple"><span class="material-symbols-rounded">package_2</span></div>
+                                <div class="q-info">
+                                    <strong>Cement Bags</strong>
+                                    <span>UltraTech · 200 bags</span>
+                                </div>
+                            </div>
+                            <div class="q-right">
+                                <span class="q-time">13:10</span>
+                                <span class="q-status pending">Pending</span>
+                            </div>
+                        </div>
+                        <div class="q-item" id="queue-3" data-challan="1000" data-material="Bricks" data-supplier="Local Supplier" data-unit="pcs">
+                            <div class="q-left">
+                                <div class="q-icon amber"><span class="material-symbols-rounded">view_module</span></div>
+                                <div class="q-info">
+                                    <strong>Bricks</strong>
+                                    <span>Local Supplier · 1000 pcs</span>
+                                </div>
+                            </div>
+                            <div class="q-right">
+                                <span class="q-time">11:45</span>
+                                <span class="q-status pending">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification -->
+                <div class="glass-panel verify-panel">
+                    <div class="panel-header">
+                        <h3><span class="material-symbols-rounded">search</span> Verify: <span id="verify-material-name">Steel Rebar</span></h3>
+                        <span class="ref-badge">GE-20260701-042</span>
+                    </div>
+
+                    <div class="compare-row">
+                        <div class="compare-card gate-compare">
+                            <div class="cc-label">
+                                <span class="material-symbols-rounded">door_front</span>
+                                Gate Entry (Challan)
+                            </div>
+                            <div class="cc-value" id="verify-gate-qty">500</div>
+                            <div class="cc-unit" id="verify-unit">pcs</div>
+                        </div>
+                        <div class="compare-divider">
+                            <span class="material-symbols-rounded">compare_arrows</span>
+                        </div>
+                        <div class="compare-card store-compare">
+                            <div class="cc-label">
+                                <span class="material-symbols-rounded">inventory_2</span>
+                                Your Physical Count
+                            </div>
+                            <input type="number" class="cc-input" id="store-qty" value="480">
+                            <div class="cc-unit">pcs</div>
+                        </div>
+                    </div>
+
+                    <!-- Variance Meter -->
+                    <div class="variance-meter" id="variance-meter">
+                        <div class="vm-bar">
+                            <div class="vm-fill" id="vm-fill"></div>
+                            <div class="vm-zones">
+                                <div class="vm-zone green-zone" style="width:40%"></div>
+                                <div class="vm-zone yellow-zone" style="width:30%"></div>
+                                <div class="vm-zone red-zone" style="width:30%"></div>
+                            </div>
+                            <div class="vm-needle" id="vm-needle" style="left:40%"></div>
+                        </div>
+                        <div class="vm-info">
+                            <div class="vm-pct" id="variance-pct">−4.0%</div>
+                            <div class="vm-tier" id="variance-tier">
+                                <span class="material-symbols-rounded">warning</span>
+                                YELLOW — Flagged for Review
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Quality Assessment</label>
+                        <div class="quality-row">
+                            <div class="quality-opt selected" data-q="good">
+                                <span class="material-symbols-rounded">verified</span>
+                                Good
+                            </div>
+                            <div class="quality-opt" data-q="damaged">
+                                <span class="material-symbols-rounded">warning</span>
+                                Damaged
+                            </div>
+                            <div class="quality-opt" data-q="reject">
+                                <span class="material-symbols-rounded">cancel</span>
+                                Reject
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Remarks</label>
+                        <textarea class="glass-textarea" id="store-remarks" placeholder="E.g., 20 rebars bent during transit..."></textarea>
+                    </div>
+
+                    <button class="btn-main" id="store-submit" style="width:100%">
+                        <span class="material-symbols-rounded">check_circle</span>
+                        Submit Verification
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== VARIANCE ENGINE ===================== -->
+        <section class="screen" id="screen-variance">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Pipeline</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>Variance Engine</span>
+                    </div>
+                    <h1 class="page-title">3-Tier Variance Engine</h1>
+                    <p class="page-desc">Automated discrepancy resolution without stalling construction</p>
+                </div>
+            </div>
+
+            <div class="tier-showcase">
+                <div class="tier-panel green-tier-panel">
+                    <div class="tier-header-bar">
+                        <div class="tier-badge green-badge">
+                            <span class="material-symbols-rounded">check_circle</span>
+                        </div>
+                        <div>
+                            <h3>GREEN ZONE</h3>
+                            <span class="tier-range-label">0 — 2% variance</span>
+                        </div>
+                    </div>
+                    <div class="tier-action-badge auto-badge">AUTO-APPROVED</div>
+                    <p>Minor discrepancies within tolerance. System auto-approves and logs for audit.</p>
+                    <div class="tier-example-box">
+                        <span class="material-symbols-rounded">info</span>
+                        <code>Challan: 500 → Store: 495 (1%)</code>
+                    </div>
+                    <div class="tier-flow">
+                        Gate → Store → <strong>Auto-Close</strong>
+                    </div>
+                </div>
+
+                <div class="tier-panel yellow-tier-panel">
+                    <div class="tier-header-bar">
+                        <div class="tier-badge yellow-badge">
+                            <span class="material-symbols-rounded">warning</span>
+                        </div>
+                        <div>
+                            <h3>YELLOW ZONE</h3>
+                            <span class="tier-range-label">2 — 5% variance</span>
+                        </div>
+                    </div>
+                    <div class="tier-action-badge review-badge">FLAGGED FOR REVIEW</div>
+                    <p>Notable discrepancy. Engineer notified async. <strong>Work does NOT stop.</strong></p>
+                    <div class="tier-example-box">
+                        <span class="material-symbols-rounded">info</span>
+                        <code>Challan: 500 → Store: 480 (4%)</code>
+                    </div>
+                    <div class="tier-flow">
+                        Gate → Store → <strong>Notify Engineer</strong> → Async
+                    </div>
+                </div>
+
+                <div class="tier-panel red-tier-panel">
+                    <div class="tier-header-bar">
+                        <div class="tier-badge red-badge">
+                            <span class="material-symbols-rounded">error</span>
+                        </div>
+                        <div>
+                            <h3>RED ZONE</h3>
+                            <span class="tier-range-label">&gt; 5% variance</span>
+                        </div>
+                    </div>
+                    <div class="tier-action-badge escalate-badge">REQUIRES APPROVAL</div>
+                    <p>Critical discrepancy. PM alerted immediately. May trigger supplier investigation.</p>
+                    <div class="tier-example-box">
+                        <span class="material-symbols-rounded">info</span>
+                        <code>Challan: 500 → Store: 450 (10%)</code>
+                    </div>
+                    <div class="tier-flow">
+                        Gate → Store → <strong>Alert PM</strong> → Manual Sign-off
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator -->
+            <div class="glass-panel calc-panel">
+                <h3>
+                    <span class="material-symbols-rounded">calculate</span>
+                    Interactive Variance Calculator
+                </h3>
+                <div class="calc-row">
+                    <div class="calc-field">
+                        <label>Challan Quantity</label>
+                        <input type="number" id="calc-challan" value="500" class="calc-input">
+                    </div>
+                    <div class="calc-field">
+                        <label>Physical Count</label>
+                        <input type="number" id="calc-physical" value="480" class="calc-input">
+                    </div>
+                </div>
+                <div class="calc-output" id="calc-result">
+                    <div class="calc-big">
+                        <span class="calc-pct" id="calc-pct">4.0%</span>
+                        <span class="calc-tier-label" id="calc-tier">YELLOW ZONE</span>
+                    </div>
+                    <div class="calc-desc" id="calc-action">Flagged for Site Engineer review. Construction continues.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PM DASHBOARD ===================== -->
+        <section class="screen" id="screen-dashboard">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Pipeline</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>PM Dashboard</span>
+                    </div>
+                    <h1 class="page-title">Project Manager Dashboard</h1>
+                    <p class="page-desc">Real-time visibility into material flow, variances, and approvals</p>
+                </div>
+                <div class="header-right">
+                    <div class="persona-chip">
+                        <span class="material-symbols-rounded">badge</span>
+                        PM · Suresh
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="kpi-row">
+                <div class="kpi-tile">
+                    <div class="kpi-icon-wrap blue">
+                        <span class="material-symbols-rounded">inventory</span>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-number" data-target="42">0</span>
+                        <span class="kpi-label">Today's Entries</span>
+                    </div>
+                    <span class="kpi-trend up">
+                        <span class="material-symbols-rounded">trending_up</span> 12%
+                    </span>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-icon-wrap green">
+                        <span class="material-symbols-rounded">verified</span>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-number" data-target="38">0</span>
+                        <span class="kpi-label">Verified</span>
+                    </div>
+                    <span class="kpi-trend up">
+                        <span class="material-symbols-rounded">trending_up</span> 8%
+                    </span>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-icon-wrap amber">
+                        <span class="material-symbols-rounded">warning</span>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-number" data-target="3">0</span>
+                        <span class="kpi-label">Yellow Flags</span>
+                    </div>
+                    <span class="kpi-trend neutral">
+                        <span class="material-symbols-rounded">trending_flat</span> 0%
+                    </span>
+                </div>
+                <div class="kpi-tile kpi-alert">
+                    <div class="kpi-icon-wrap red">
+                        <span class="material-symbols-rounded">emergency</span>
+                    </div>
+                    <div class="kpi-body">
+                        <span class="kpi-number" data-target="1">0</span>
+                        <span class="kpi-label">Red Alerts</span>
+                    </div>
+                    <span class="kpi-trend down">
+                        <span class="material-symbols-rounded">priority_high</span> Action
+                    </span>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <!-- Approvals -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3><span class="material-symbols-rounded">notifications_active</span> Pending Approvals</h3>
+                    </div>
+                    <div class="approval-stack">
+                        <div class="appr-card red-appr">
+                            <div class="appr-top">
+                                <div class="appr-info">
+                                    <span class="material-symbols-rounded">hardware</span>
+                                    <strong>Steel Rebar — 10% variance</strong>
+                                </div>
+                                <span class="appr-tier red-tier-badge">RED</span>
+                            </div>
+                            <div class="appr-detail">Challan: 500 → Store: 450 · Tata Steel</div>
+                            <div class="appr-actions">
+                                <button class="action-btn approve-btn"><span class="material-symbols-rounded">check</span> Approve</button>
+                                <button class="action-btn invest-btn"><span class="material-symbols-rounded">search</span> Investigate</button>
+                                <button class="action-btn reject-btn"><span class="material-symbols-rounded">close</span> Reject</button>
+                            </div>
+                        </div>
+                        <div class="appr-card yellow-appr">
+                            <div class="appr-top">
+                                <div class="appr-info">
+                                    <span class="material-symbols-rounded">package_2</span>
+                                    <strong>Cement — 3.5% variance</strong>
+                                </div>
+                                <span class="appr-tier yellow-tier-badge">YELLOW</span>
+                            </div>
+                            <div class="appr-detail">Challan: 200 → Store: 193 · UltraTech</div>
+                            <div class="appr-actions">
+                                <button class="action-btn approve-btn"><span class="material-symbols-rounded">check</span> Approve</button>
+                                <button class="action-btn invest-btn"><span class="material-symbols-rounded">search</span> Investigate</button>
+                                <button class="action-btn reject-btn"><span class="material-symbols-rounded">close</span> Reject</button>
+                            </div>
+                        </div>
+                        <div class="appr-card yellow-appr">
+                            <div class="appr-top">
+                                <div class="appr-info">
+                                    <span class="material-symbols-rounded">view_module</span>
+                                    <strong>Bricks — 2.5% variance</strong>
+                                </div>
+                                <span class="appr-tier yellow-tier-badge">YELLOW</span>
+                            </div>
+                            <div class="appr-detail">Challan: 1000 → Store: 975 · Local Supplier</div>
+                            <div class="appr-actions">
+                                <button class="action-btn approve-btn"><span class="material-symbols-rounded">check</span> Approve</button>
+                                <button class="action-btn invest-btn"><span class="material-symbols-rounded">search</span> Investigate</button>
+                                <button class="action-btn reject-btn"><span class="material-symbols-rounded">close</span> Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="glass-panel">
+                    <div class="panel-header">
+                        <h3><span class="material-symbols-rounded">bar_chart</span> Variance Distribution (7 Days)</h3>
+                    </div>
+                    <div class="chart-bars">
+                        <div class="cb-row">
+                            <span class="cb-label">Mon</span>
+                            <div class="cb-track"><div class="cb-bar green-bar" data-w="85" style="width:0%"><span>85%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Tue</span>
+                            <div class="cb-track"><div class="cb-bar green-bar" data-w="72" style="width:0%"><span>72%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Wed</span>
+                            <div class="cb-track"><div class="cb-bar yellow-bar" data-w="60" style="width:0%"><span>60%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Thu</span>
+                            <div class="cb-track"><div class="cb-bar green-bar" data-w="90" style="width:0%"><span>90%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Fri</span>
+                            <div class="cb-track"><div class="cb-bar red-bar" data-w="45" style="width:0%"><span>45%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Sat</span>
+                            <div class="cb-track"><div class="cb-bar green-bar" data-w="80" style="width:0%"><span>80%</span></div></div>
+                        </div>
+                        <div class="cb-row">
+                            <span class="cb-label">Sun</span>
+                            <div class="cb-track"><div class="cb-bar green-bar" data-w="95" style="width:0%"><span>95%</span></div></div>
+                        </div>
+                    </div>
+                    <div class="chart-legend">
+                        <span><span class="leg-dot green-dot"></span> Green</span>
+                        <span><span class="leg-dot yellow-dot"></span> Yellow</span>
+                        <span><span class="leg-dot red-dot"></span> Red</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SIMULATION ===================== -->
+        <section class="screen" id="screen-simulate">
+            <div class="screen-header">
+                <div class="header-left">
+                    <div class="breadcrumb">
+                        <span class="material-symbols-rounded">home</span>
+                        <span>Demo</span>
+                        <span class="material-symbols-rounded bc-sep">chevron_right</span>
+                        <span>Simulation</span>
+                    </div>
+                    <h1 class="page-title">Live Data Flow Simulation</h1>
+                    <p class="page-desc">Watch a material entry flow through the entire pipeline in real-time</p>
+                </div>
+            </div>
+
+            <div class="sim-bar">
+                <button class="btn-main" id="sim-start">
+                    <span class="material-symbols-rounded">play_arrow</span>
+                    Start Simulation
+                </button>
+                <button class="btn-ghost" id="sim-reset" disabled>
+                    <span class="material-symbols-rounded">refresh</span>
+                    Reset
+                </button>
+                <div class="sim-picker">
+                    <label>Scenario</label>
+                    <select id="sim-scenario" class="glass-select">
+                        <option value="green">🟢 Green — 500→498 (0.4%)</option>
+                        <option value="yellow" selected>🟡 Yellow — 500→480 (4%)</option>
+                        <option value="red">🔴 Red — 500→450 (10%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sim-track" id="sim-timeline">
+                <div class="sim-node" id="sim-s1">
+                    <div class="sn-marker"><div class="sn-dot"></div><div class="sn-line"></div></div>
+                    <div class="sn-card">
+                        <div class="sn-head">
+                            <span class="sn-num">1</span>
+                            <h4><span class="material-symbols-rounded">door_front</span> Gate Guard — Rajesh</h4>
+                            <span class="sn-time" id="sim-t1"></span>
+                        </div>
+                        <p>Truck arrives. Rajesh scans challan, photographs material, logs <strong>500 steel rebars</strong>.</p>
+                        <div class="sn-data" id="sim-d1"></div>
+                    </div>
+                </div>
+                <div class="sim-node" id="sim-s2">
+                    <div class="sn-marker"><div class="sn-dot"></div><div class="sn-line"></div></div>
+                    <div class="sn-card">
+                        <div class="sn-head">
+                            <span class="sn-num">2</span>
+                            <h4><span class="material-symbols-rounded">inventory_2</span> Store Manager — Anand</h4>
+                            <span class="sn-time" id="sim-t2"></span>
+                        </div>
+                        <p>Anand receives notification. Physically counts material at the store.</p>
+                        <div class="sn-data" id="sim-d2"></div>
+                    </div>
+                </div>
+                <div class="sim-node" id="sim-s3">
+                    <div class="sn-marker"><div class="sn-dot"></div><div class="sn-line"></div></div>
+                    <div class="sn-card">
+                        <div class="sn-head">
+                            <span class="sn-num">3</span>
+                            <h4><span class="material-symbols-rounded">balance</span> Variance Engine</h4>
+                            <span class="sn-time" id="sim-t3"></span>
+                        </div>
+                        <p>System calculates variance and assigns tier automatically.</p>
+                        <div class="sn-data" id="sim-d3"></div>
+                    </div>
+                </div>
+                <div class="sim-node" id="sim-s4">
+                    <div class="sn-marker"><div class="sn-dot"></div><div class="sn-line"></div></div>
+                    <div class="sn-card">
+                        <div class="sn-head">
+                            <span class="sn-num">4</span>
+                            <h4><span class="material-symbols-rounded">route</span> Resolution</h4>
+                            <span class="sn-time" id="sim-t4"></span>
+                        </div>
+                        <p>Based on the tier, the system takes the appropriate action.</p>
+                        <div class="sn-data" id="sim-d4"></div>
+                    </div>
+                </div>
+                <div class="sim-node" id="sim-s5">
+                    <div class="sn-marker"><div class="sn-dot"></div></div>
+                    <div class="sn-card">
+                        <div class="sn-head">
+                            <span class="sn-num">5</span>
+                            <h4><span class="material-symbols-rounded">construction</span> Construction Status</h4>
+                            <span class="sn-time" id="sim-t5"></span>
+                        </div>
+                        <p>The most important question: <strong>did work stop?</strong></p>
+                        <div class="sn-data" id="sim-d5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-rack" id="toast-rack"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
